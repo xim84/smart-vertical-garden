@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서</title>
+  <meta name="description" content="인테리어형 스마트 수직정원(3.5m) 중간보고 디자인 제안서 — 구조 4안(A~D) 및 마감 톤 4종(Tone 01~04) 비교" />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <style>
+    /* =========================================================================
+       Montage Design System Tokens + Botanical Green Brand Override
+       Reference: ./docs/montage-tokens-summary.md
+       ========================================================================= */
+    :root {
+      --brand-primary: #009632;       /* atomic.green.40 */
+      --brand-strong: #006E25;        /* atomic.green.30 */
+      --brand-vivid: #00BF40;         /* atomic.green.50 */
+      --brand-bright: #1ED45A;        /* atomic.green.60 */
+      --brand-subtle: #EDF8F0;
+      --brand-subtle-dark: rgba(30, 212, 90, 0.12);
+      --brand-line: #A6DDB8;
+      --brand-line-dark: rgba(30, 212, 90, 0.36);
+
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F7F7F8;
+      --bg-tertiary: #F4F4F5;
+      --surface-inverse: #1B1C1E;
+
+      --fg-strong: #000000;
+      --fg-primary: #171719;
+      --fg-secondary: #37383C;
+      --fg-tertiary: #70737C;
+
+      --line-primary: #E1E2E4;
+      --line-secondary: #EAEBEC;
+
+      --dark-bg: #1B1C1E;
+      --dark-card: #212225;
+      --dark-line: #37383C;
+      --dark-line-sub: #2E2F33;
+      --dark-fg-strong: #FFFFFF;
+      --dark-fg-sub: #C2C4C8;
+      --dark-fg-dim: #989BA2;
+
+      --caution: #C26A00;
+      --caution-bg: #FEF4E6;
+      --orange-led: #FF9200;
+
+      --radius-8: 8px;
+      --radius-10: 10px;
+      --radius-12: 12px;
+      --radius-16: 16px;
+      --radius-20: 20px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0px 1px 2px -1px rgba(23, 23, 23, 0.08);
+      --shadow-sm: 0px 2px 4px -2px rgba(23, 23, 23, 0.06), 0px 4px 6px -1px rgba(23, 23, 23, 0.06);
+
+      --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+        system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo',
+        'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #0F0F10;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--fg-primary);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* =========================================================================
+       Deck Viewport & Precision 16:9 Scaling
+       ========================================================================= */
+    .deck-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background-color: #0F0F10;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.5);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      padding: 40px 62px 32px;
+      display: none;
+      flex-direction: column;
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      overflow: hidden;
+    }
+
+    .slide.is-active { display: flex; }
+    .slide--dark { background-color: var(--dark-bg); color: var(--dark-fg-strong); }
+    .slide--subtle { background-color: var(--bg-secondary); }
+
+    /* =========================================================================
+       Montage Typography Scale
+       ========================================================================= */
+    .t-display1 { font-size: 46px; line-height: 58px; letter-spacing: -0.030em; font-weight: 700; }
+    .t-title1   { font-size: 29px; line-height: 38px; letter-spacing: -0.025em; font-weight: 700; }
+    .t-title2   { font-size: 24px; line-height: 32px; letter-spacing: -0.023em; font-weight: 700; }
+    .t-heading2 { font-size: 18px; line-height: 25px; letter-spacing: -0.012em; font-weight: 600; }
+    .t-headline1{ font-size: 16px; line-height: 23px; letter-spacing: -0.002em; font-weight: 600; }
+    .t-body1    { font-size: 15px; line-height: 22px; letter-spacing: 0.0057em; font-weight: 400; }
+    .t-body2    { font-size: 13.8px; line-height: 20px; letter-spacing: 0.0096em; font-weight: 400; }
+    .t-label1   { font-size: 13px; line-height: 18px; letter-spacing: 0.0145em; font-weight: 600; }
+    .t-label2   { font-size: 12px; line-height: 16px; letter-spacing: 0.0194em; font-weight: 600; }
+    .t-caption1 { font-size: 11.5px; line-height: 15px; letter-spacing: 0.022em; font-weight: 500; }
+
+    /* =========================================================================
+       Shared Header, Footer, Pills
+       ========================================================================= */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--brand-primary);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background-color: currentColor;
+    }
+
+    .slide-subtitle { color: var(--fg-tertiary); margin-top: 3px; }
+
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--fg-tertiary);
+      flex-shrink: 0;
+    }
+
+    .slide--dark .slide-footer {
+      border-top-color: var(--dark-line-sub);
+      color: var(--dark-fg-dim);
+    }
+
+    .page-badge { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .pill--brand { background-color: var(--brand-subtle); border: 1px solid var(--brand-line); color: var(--brand-strong); }
+    .pill--brand-solid { background-color: var(--brand-primary); color: #FFFFFF; }
+    .pill--brand-dark { background-color: var(--brand-subtle-dark); border: 1px solid var(--brand-line-dark); color: var(--brand-bright); }
+    .pill--neutral { background-color: var(--bg-secondary); border: 1px solid var(--line-primary); color: var(--fg-secondary); }
+    .pill--white { background-color: #FFFFFF; border: 1px solid var(--line-primary); color: var(--fg-secondary); }
+    .pill--caution { background-color: var(--caution-bg); color: var(--caution); }
+
+    /* Clickable zoomable render hint */
+    .zoomable { cursor: zoom-in; transition: transform 0.16s ease; }
+    .zoomable:hover { transform: scale(1.012); }
+
+    /* =========================================================================
+       SLIDE 1: Cover (All 4 Options A/B/C/D Uncropped 3:4 Grid)
+       ========================================================================= */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      flex: 1;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .s1-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .s1-title { color: #FFFFFF; margin-top: 18px; margin-bottom: 16px; word-break: keep-all; }
+    .s1-accent { color: var(--brand-bright); }
+    .s1-desc { color: var(--dark-fg-sub); max-width: 540px; word-break: keep-all; margin-bottom: 30px; line-height: 1.5; }
+
+    .s1-specs {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.05fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-line);
+      width: 100%;
+    }
+    .s1-spec-k { color: var(--dark-fg-dim); margin-bottom: 4px; }
+    .s1-spec-v { color: #FFFFFF; font-weight: 600; white-space: nowrap; }
+
+    .s1-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 224px);
+      gap: 14px 16px;
+      justify-content: end;
+      align-content: center;
+    }
+
+    .s1-mini-card {
+      background-color: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius-12);
+      padding: 8px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s1-mini-card img {
+      width: 184px;
+      height: 245px; /* exact 3:4 uncropped! */
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .s1-mini-cap { color: #FFFFFF; font-weight: 600; }
+
+    /* =========================================================================
+       SLIDE 2: Overview & Design Direction
+       ========================================================================= */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 12px;
+    }
+
+    .s2-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+    .s2-spec-strip {
+      display: grid;
+      grid-template-columns: 1fr 0.78fr 1.32fr;
+      gap: 12px;
+      background-color: var(--surface-inverse);
+      color: #FFFFFF;
+      border-radius: var(--radius-16);
+      padding: 15px 20px;
+    }
+    .s2-spec-k { color: var(--dark-fg-dim); margin-bottom: 3px; }
+    .s2-spec-v { color: #FFFFFF; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .s2-pillar {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-16);
+      padding: 15px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .s2-pillar-head { display: flex; align-items: center; gap: 10px; }
+    .s2-num {
+      width: 24px; height: 24px; border-radius: var(--radius-8);
+      background-color: var(--brand-primary); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+
+    .s2-tone-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-primary);
+      border-radius: var(--radius-16);
+      padding: 16px 18px;
+    }
+    .s2-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
+    .s2-swatch { border: 1px solid var(--line-secondary); border-radius: var(--radius-10); overflow: hidden; }
+    .s2-swatch-color { height: 42px; }
+    .s2-swatch-text { padding: 6px 8px; }
+
+    .s2-fb-card {
+      background-color: var(--brand-subtle);
+      border: 1px solid var(--brand-line);
+      border-radius: var(--radius-16);
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-fb-item {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-12);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       SLIDE 3: 5-Zone Anatomy (Uncropped 3:4 Photo + Pins 1~5)
+       ========================================================================= */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 384px 1fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .s3-photo-box {
+      position: relative;
+      width: 384px;
+      height: 512px; /* exact 3:4 uncropped! */
+      border-radius: var(--radius-16);
+      overflow: hidden;
+      border: 1px solid var(--line-primary);
+      background-color: #FFFFFF;
+    }
+
+    .s3-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pin {
+      position: absolute;
+      width: 28px; height: 28px; border-radius: var(--radius-full);
+      background-color: var(--brand-primary); color: #FFFFFF;
+      border: 2.5px solid #FFFFFF; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .s3-zones { display: flex; flex-direction: column; gap: 10px; height: 512px; justify-content: space-between; }
+    .s3-zone {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-12);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      flex: 1;
+    }
+    .s3-zone-num {
+      width: 26px; height: 26px; border-radius: var(--radius-full);
+      background-color: var(--brand-primary); color: #FFFFFF;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .s3-zone-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+
+    /* =========================================================================
+       SLIDE 4: Modular Expansion & Side vs Front LED Optics (Neutral)
+       ========================================================================= */
+    .s4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 12px;
+    }
+    .s4-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-20);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .s4-svg-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-12);
+      padding: 10px;
+      margin: 10px 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .s4-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .s4-note {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-10);
+      padding: 10px 12px;
+    }
+
+    /* =========================================================================
+       SLIDE 5 & SLIDE 10: Equal 4-Column Uncropped 3:4 Galleries (Options & Tones)
+       ========================================================================= */
+    .grid-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 12px;
+    }
+
+    .card-4 {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-primary);
+      border-radius: var(--radius-16);
+      padding: 11px 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-4-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4; /* STRICT 3:4 UNCROPPED! */
+      border-radius: var(--radius-10);
+      overflow: hidden;
+      border: 1px solid var(--line-secondary);
+      background-color: var(--bg-secondary);
+      flex-shrink: 0;
+    }
+
+    .card-4-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-4-badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background-color: rgba(23, 23, 25, 0.90);
+      color: #FFFFFF;
+    }
+
+    .card-4-body {
+      padding: 10px 3px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-4-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .swatch-dot {
+      width: 15px; height: 15px; border-radius: var(--radius-full);
+      border: 1px solid var(--line-primary);
+    }
+
+    .card-4-tags { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+    .card-4-tag {
+      padding: 4px 6px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-primary);
+      color: var(--fg-secondary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       SLIDES 6–9: Option Detail Spreads (ALL 4 IDENTICAL Light, 3 Uncropped 3:4)
+       ========================================================================= */
+    .detail-mat {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-20);
+      padding: 14px 48px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .detail-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .detail-img-frame {
+      height: 376px;
+      width: 282px; /* exact 3:4 uncropped! */
+      border-radius: var(--radius-10);
+      overflow: hidden;
+      border: 1px solid var(--line-primary);
+      background-color: #FFFFFF;
+    }
+
+    .detail-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .detail-specs {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr 1.75fr;
+      gap: 12px;
+      flex-shrink: 0;
+      margin-bottom: 10px;
+    }
+
+    .detail-spec-cell {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-12);
+      padding: 11px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-spec-cell--accent {
+      background-color: var(--brand-subtle);
+      border-color: var(--brand-line);
+    }
+
+    /* =========================================================================
+       SLIDE 11: Neutral Comparison Matrix & Next Steps
+       ========================================================================= */
+    .s11-table-wrap {
+      border: 1px solid var(--line-primary);
+      border-radius: var(--radius-12);
+      overflow: hidden;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .s11-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .s11-table th, .s11-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line-secondary);
+      border-right: 1px solid var(--line-secondary);
+      text-align: left;
+      word-break: keep-all;
+    }
+    .s11-table th:last-child, .s11-table td:last-child { border-right: none; }
+    .s11-table tr:last-child td, .s11-table tr:last-child th { border-bottom: none; }
+
+    /* Uniform neutral dark header across ALL 4 options! */
+    .s11-table thead th {
+      background-color: var(--surface-inverse);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .s11-table tbody th {
+      background-color: var(--bg-secondary);
+      color: var(--fg-primary);
+      font-weight: 600;
+    }
+    .s11-table tbody td {
+      background-color: #FFFFFF;
+      color: var(--fg-secondary);
+    }
+
+    .s11-next {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 10px;
+    }
+    .s11-next-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--line-secondary);
+      border-radius: var(--radius-16);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =========================================================================
+       Interactive Controls Bar + Overview Modal + Lightbox
+       ========================================================================= */
+    .deck-controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background-color: rgba(27, 28, 30, 0.94);
+      border: 1px solid #37383C;
+      color: #F7F7F8;
+      z-index: 100;
+      box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .deck-btn {
+      background-color: #292A2D;
+      color: #F7F7F8;
+      border: 1px solid #46474C;
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .deck-btn:hover { background-color: #37383C; }
+    .deck-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .deck-dots { display: flex; align-items: center; gap: 5px; padding: 0 4px; }
+    .deck-dot {
+      width: 7px; height: 7px; border-radius: var(--radius-full);
+      background-color: #5A5C63; border: none; cursor: pointer; padding: 0;
+      transition: width 0.18s ease, background-color 0.18s ease;
+    }
+    .deck-dot.is-active { width: 20px; background-color: var(--brand-bright); }
+
+    .deck-counter {
+      font-size: 12px; font-weight: 600; color: #C2C4C8;
+      font-variant-numeric: tabular-nums; min-width: 46px; text-align: center;
+    }
+
+    /* Slide Grid Overview Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 15, 16, 0.88);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 28px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .overview-box {
+      background: #1B1C1E; border: 1px solid #37383C; border-radius: 16px;
+      padding: 22px 26px; width: min(920px, 94vw); max-height: 86vh; overflow-y: auto;
+      color: #FFFFFF;
+    }
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px; margin-top: 16px;
+    }
+    .overview-item {
+      background: #212225; border: 1px solid #37383C; border-radius: 10px;
+      padding: 12px 14px; text-align: left; cursor: pointer; color: #F7F7F8;
+      font-family: var(--font-sans);
+    }
+    .overview-item:hover { border-color: var(--brand-bright); background: #292A2D; }
+    .overview-item.is-current { border-color: var(--brand-bright); }
+
+    /* Lightbox for full-size uncropped image inspection */
+    .lightbox-img {
+      max-width: 92vw; max-height: 86vh; object-fit: contain;
+      border-radius: 10px; box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-cap {
+      color: #F7F7F8; margin-top: 12px; font-size: 14px; font-weight: 600; text-align: center;
+    }
+
+    body.is-capture .deck-controls { display: none !important; }
+
+    @media print {
+      body, html { background: #FFFFFF; overflow: visible; }
+      .deck-controls, .modal-backdrop { display: none !important; }
+      .deck-shell { display: block; width: auto; height: auto; background: #FFFFFF; }
+      .stage-viewport { transform: none !important; width: auto; height: auto; box-shadow: none; overflow: visible; }
+      .slide { position: relative; display: flex !important; page-break-after: always; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <main class="stage-viewport" id="stage" aria-label="스마트 수직정원 디자인 제안서">
+
+      <!-- ===================================================================
+           SLIDE 1: Cover (All 4 Options A/B/C/D Uncropped 2x2)
+           =================================================================== -->
+      <section class="slide slide--dark is-active" data-slide="1" data-title="표지 — 스마트 수직정원(3.5m) 디자인 기획안">
+        <div class="s1-grid">
+          <div class="s1-left">
+            <span class="pill pill--brand-dark t-label2">
+              <span class="eyebrow-dot"></span>
+              INTERIM DESIGN PROPOSAL · 4 OPTIONS + 4 TONES
+            </span>
+            <h1 class="t-display1 s1-title">
+              인테리어형 스마트<br />
+              <span class="s1-accent">수직정원(3.5m)</span><br />
+              디자인 기획안
+            </h1>
+            <p class="t-body1 s1-desc">
+              기존 오피스 게시판 기능을 흡수하고 방문객이 머무는 라운지 가구로 재정의한
+              모듈형 수직정원입니다. 4개 구조 시안(A·B·C·D안)과 4종 마감 톤 선택지를
+              동등 기준으로 비교 제안합니다.
+            </p>
+            <div class="s1-specs">
+              <div>
+                <div class="t-caption1 s1-spec-k">타겟 규격 (W×D×H)</div>
+                <div class="t-body2 s1-spec-v">4,000×500×3,500~3,700mm</div>
+              </div>
+              <div>
+                <div class="t-caption1 s1-spec-k">제안 시안 구성</div>
+                <div class="t-body2 s1-spec-v">구조 4안 × 마감 톤 4종</div>
+              </div>
+              <div>
+                <div class="t-caption1 s1-spec-k">핵심 마감·설비</div>
+                <div class="t-body2 s1-spec-v">직선 목공·필름 · 설비은닉</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s1-grid-4">
+            <div class="s1-mini-card">
+              <img class="zoomable" src="./assets/vertical-garden/opt_a2.jpg" alt="A안 가로 9칸 측면 LED 정면" />
+              <span class="t-caption1 s1-mini-cap">A안 · 가로 9칸 (측면 LED)</span>
+            </div>
+            <div class="s1-mini-card">
+              <img class="zoomable" src="./assets/vertical-garden/opt_b2.jpg" alt="B안 가로 8칸 측면 LED 정면" />
+              <span class="t-caption1 s1-mini-cap">B안 · 가로 8칸 (측면 LED)</span>
+            </div>
+            <div class="s1-mini-card">
+              <img class="zoomable" src="./assets/vertical-garden/opt_c2.jpg" alt="C안 가로 3칸 측면 LED 정면" />
+              <span class="t-caption1 s1-mini-cap">C안 · 가로 3칸 (측면 LED)</span>
+            </div>
+            <div class="s1-mini-card">
+              <img class="zoomable" src="./assets/vertical-garden/opt_d2.jpg" alt="D안 전면 LED 수납장형 정면" />
+              <span class="t-caption1 s1-mini-cap">D안 · 전면 LED (수납장형)</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서</span>
+          <span class="t-caption1 page-badge">01 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2: Overview & Design Direction
+           =================================================================== -->
+      <section class="slide" data-slide="2" data-title="01 기획 개요 및 디자인 방향">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>01 / OVERVIEW &amp; DESIGN DIRECTION</div>
+            <h2 class="t-title1">단순 화분 벽을 넘어, 공간 기능을 통합하는 라운지 가구로 기획</h2>
+            <p class="t-body2 slide-subtitle">기존 게시판 기능을 흡수하고 방문객이 머무를 수 있는 실용적·경제적 구조로 설계했습니다.</p>
+          </div>
+        </header>
+
+        <div class="s2-grid">
+          <div class="s2-col">
+            <div class="s2-spec-strip">
+              <div>
+                <div class="t-caption1 s2-spec-k">가로 (Width)</div>
+                <div class="t-title2 s2-spec-v">4,000 mm</div>
+              </div>
+              <div>
+                <div class="t-caption1 s2-spec-k">깊이 (Depth)</div>
+                <div class="t-title2 s2-spec-v">500 mm</div>
+              </div>
+              <div>
+                <div class="t-caption1 s2-spec-k">높이 (Height)</div>
+                <div class="t-title2 s2-spec-v">3,500~3,700 mm</div>
+              </div>
+            </div>
+
+            <div class="s2-pillar">
+              <div class="s2-pillar-head">
+                <span class="s2-num">1</span>
+                <h3 class="t-headline1">직선 목공·필름 마감 기반의 비용 효율화</h3>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); padding-left:34px; word-break:keep-all;">
+                별도 금형 없이 직선 목공·인테리어 필름 마감을 적용하고, 고가 스마트미러 대신 일반 상업용 사이니지를 매립해 하드웨어 원가를 1/3~1/4 수준으로 절감했습니다.
+              </p>
+            </div>
+
+            <div class="s2-pillar">
+              <div class="s2-pillar-head">
+                <span class="s2-num">2</span>
+                <h3 class="t-headline1">설비 완전 은폐 (무노출·무누수 순환 구조)</h3>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); padding-left:34px; word-break:keep-all;">
+                100L 수조·펌프·3단 필터·IoT 제어 보드를 좌측 하부장 내부에 완전 은닉해 오피스 로비의 미관과 유지보수 편의성을 확보했습니다.
+              </p>
+            </div>
+
+            <div class="s2-pillar">
+              <div class="s2-pillar-head">
+                <span class="s2-num">3</span>
+                <h3 class="t-headline1">‘진짜 생물·자동화’를 증명하는 IoT 대시보드 통합</h3>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); padding-left:34px; word-break:keep-all;">
+                방문객이 조화로 오해하지 않도록 100% 실제 식물 생육과 실시간 자동 급수·양액 순환 현황을 직관적으로 표출합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="s2-col">
+            <div class="s2-tone-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="t-heading2">공간 톤앤매너 &amp; 기본 팔레트</h3>
+                <span class="t-caption1" style="color:var(--fg-tertiary);">화이트 벽 · 그레이 바닥 조화</span>
+              </div>
+              <div class="s2-swatches">
+                <div class="s2-swatch">
+                  <div class="s2-swatch-color" style="background-color:#BEB7AC;"></div>
+                  <div class="s2-swatch-text">
+                    <div class="t-label2">무광 웜그레이</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">목공·필름 본체</div>
+                  </div>
+                </div>
+                <div class="s2-swatch">
+                  <div class="s2-swatch-color" style="background-color:#E7E3DC; background-image:radial-gradient(#9C9488 1px, transparent 1px); background-size:8px 8px;"></div>
+                  <div class="s2-swatch-text">
+                    <div class="t-label2">라이트 테라조</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">상판·벤치 마감</div>
+                  </div>
+                </div>
+                <div class="s2-swatch">
+                  <div class="s2-swatch-color" style="background-color:#2D6A3E;"></div>
+                  <div class="s2-swatch-text">
+                    <div class="t-label2">리얼 그리너리</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">100% 생물 식재</div>
+                  </div>
+                </div>
+                <div class="s2-swatch">
+                  <div class="s2-swatch-color" style="background-color:#F5E5C8;"></div>
+                  <div class="s2-swatch-text">
+                    <div class="t-label2">간접·생육 LED</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">하부·식물 조명</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s2-fb-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <h3 class="t-heading2" style="color:var(--brand-strong);">중간 피드백 반영 및 복수 시안 확장</h3>
+                  <span class="pill pill--brand-solid t-caption1">반영 완료</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); margin-bottom:10px; word-break:keep-all;">
+                  초기 기획안 검토 의견을 반영해 2가지 설계 변수를 조합한 4개 구조 시안(A~D안)과 4종 마감 톤 선택지를 동등 기준으로 수록했습니다.
+                </p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:9px;">
+                <div class="s2-fb-item">
+                  <span class="pill pill--brand t-caption1" style="font-weight:700;">과제 ①</span>
+                  <div>
+                    <div class="t-label1">식물 Wall 수평 확장성 명시</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">좌측 코어 고정 + 우측 식물 모듈 수평 증설 구조 시각화</div>
+                  </div>
+                </div>
+                <div class="s2-fb-item">
+                  <span class="pill pill--brand t-caption1" style="font-weight:700;">과제 ②</span>
+                  <div>
+                    <div class="t-label1">LED 조사 방식 2종 비교 제시</div>
+                    <div class="t-caption1" style="color:var(--fg-tertiary);">측면 조사 LED(벤치형 A·B·C) vs 전면 지향 LED(수납형 D)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 01 기획 개요</span>
+          <span class="t-caption1 page-badge">02 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3: 5-Zone Functional Anatomy (Uncropped 3:4 + Pins 1~5)
+           =================================================================== -->
+      <section class="slide slide--subtle" data-slide="3" data-title="02 5대 구역별 기능 구성 및 설비 은닉">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>02 / FUNCTIONAL ZONING &amp; SYSTEM INTEGRATION</div>
+            <h2 class="t-title1">5대 구역별 핵심 설계 및 설비 완전 은닉 구성</h2>
+            <p class="t-body2 slide-subtitle">좌측 스마트 인포·설비 타워와 우측 수직정원·라운지 존이 하나의 가구처럼 통합됩니다.</p>
+          </div>
+        </header>
+
+        <div class="s3-grid">
+          <div class="s3-photo-box">
+            <img class="zoomable" src="./assets/vertical-garden/opt_c2.jpg" alt="스마트 수직정원 5대 구역 매핑" />
+            <span class="pin" style="left: 21%; top: 30%;">1</span>
+            <span class="pin" style="left: 21%; top: 51%;">2</span>
+            <span class="pin" style="left: 21%; top: 67%;">3</span>
+            <span class="pin" style="left: 64%; top: 76%;">4</span>
+            <span class="pin" style="left: 21%; top: 79%;">5</span>
+          </div>
+
+          <div class="s3-zones">
+            <div class="s3-zone">
+              <span class="s3-zone-num">1</span>
+              <div>
+                <div class="s3-zone-top">
+                  <span class="t-headline1">좌측 상단 루버 IoT 디스플레이 탑재</span>
+                  <span class="pill pill--caution t-caption1">UI 추후 확정</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                  100% 실제 식물 및 실시간 자동 급수·양액 순환 현황을 표출해 조화 오해를 해소합니다.
+                  일반 상업용 사이니지 매립으로 <strong>하드웨어 원가 1/3~1/4 절감</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="s3-zone">
+              <span class="s3-zone-num">2</span>
+              <div>
+                <div class="s3-zone-top">
+                  <span class="t-headline1">기존 인포보드 기능 유지 및 흡수</span>
+                  <span class="pill pill--neutral t-caption1">유리 게시판 대체</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                  기존 벽면 유리 게시판의 공지·포스터 부착 및 하단 브로슈어·리플렛 거치 기능을 좌측 중앙 존에 통합했습니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="s3-zone">
+              <span class="s3-zone-num">3</span>
+              <div>
+                <div class="s3-zone-top">
+                  <span class="t-headline1">미니 워크 &amp; 충전 스테이션 추가</span>
+                  <span class="pill pill--brand t-caption1">방문객 편의 강화</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                  인포보드 하단 테라조 상판에 스마트폰 무선충전 패드와 노트북·커피 거치 공간을 배치해 실용성을 높였습니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="s3-zone">
+              <span class="s3-zone-num">4</span>
+              <div>
+                <div class="s3-zone-top">
+                  <span class="t-headline1">목공·필름 마감 + 일체형 휴게 벤치(의자)</span>
+                  <span class="pill pill--neutral t-caption1">D안은 수납장 대체</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                  금형 없는 직선 목공·필름 마감으로 단가를 낮추고, 우측에 벤치를 결합해 로비 휴게 가구 역할을 겸합니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="s3-zone">
+              <span class="s3-zone-num">5</span>
+              <div>
+                <div class="s3-zone-top">
+                  <span class="t-headline1">하부장 시스템 완전 은닉 (무노출·무누수 순환)</span>
+                  <span class="pill pill--caution t-caption1">순환 기술 상세 협의</span>
+                </div>
+                <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                  좌측 하부장 내부에 <strong>100L 수조 · 펌프 · 3단 필터 · IoT 보드</strong>를 완전 은닉했습니다. 상세 배관·순환 기술은 기술팀 미팅 후 도면에 반영 예정입니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 02 구역별 기능 구성</span>
+          <span class="t-caption1 page-badge">03 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4: Modular Plant Wall Expansion & Side vs Front LED Optics (Neutral)
+           =================================================================== -->
+      <section class="slide" data-slide="4" data-title="03 핵심 설계 포인트 — 확장성 & LED 단면 비교">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>03 / MODULAR EXPANSION &amp; LED OPTICS</div>
+            <h2 class="t-title1">핵심 설계 확장 포인트: ① 식물 Wall 확장성 &amp; ② LED 조사 방식</h2>
+            <p class="t-body2 slide-subtitle">설치 공간 폭에 맞춘 수평 모듈 확장 구조와 측면·전면 2종의 LED 광원 배치를 비교 정리했습니다.</p>
+          </div>
+        </header>
+
+        <div class="s4-grid">
+          <div class="s4-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="t-heading2">① 식물 Wall 수평 모듈 확장 구조</h3>
+              <span class="pill pill--brand t-caption1">MODULAR SCALABLE</span>
+            </div>
+
+            <div class="s4-svg-box">
+              <svg viewBox="0 0 510 270" width="100%" height="260" role="img" aria-label="식물 Wall 수평 확장 다이어그램">
+                <line x1="16" y1="22" x2="366" y2="22" stroke="#171719" stroke-width="1.5" />
+                <line x1="16" y1="15" x2="16" y2="29" stroke="#171719" stroke-width="1.5" />
+                <line x1="366" y1="15" x2="366" y2="29" stroke="#171719" stroke-width="1.5" />
+                <rect x="130" y="10" width="122" height="22" rx="11" fill="#171719" />
+                <text x="191" y="25" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">기본형 W 4,000mm</text>
+
+                <line x1="374" y1="22" x2="494" y2="22" stroke="#009632" stroke-width="1.8" stroke-dasharray="4 3" />
+                <polygon points="488,17 498,22 488,27" fill="#009632" />
+                <text x="432" y="14" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">+N 모듈 확장</text>
+
+                <rect x="16" y="42" width="106" height="196" rx="8" fill="#F4F4F5" stroke="#70737C" stroke-width="1.5" />
+                <rect x="26" y="54" width="86" height="32" rx="4" fill="#1B1C1E" />
+                <text x="69" y="74" text-anchor="middle" fill="#1ED45A" font-size="10" font-weight="700">IoT 디스플레이</text>
+                <rect x="26" y="94" width="86" height="68" rx="4" fill="#FFFFFF" stroke="#DBDCDF" />
+                <text x="69" y="132" text-anchor="middle" fill="#5A5C63" font-size="10.5" font-weight="600">인포보드 + 충전</text>
+                <rect x="26" y="170" width="86" height="58" rx="4" fill="#BEB7AC" />
+                <text x="69" y="196" text-anchor="middle" fill="#171719" font-size="10" font-weight="700">설비 하부장</text>
+                <text x="69" y="211" text-anchor="middle" fill="#37383C" font-size="9">100L 수조·필터</text>
+                <text x="69" y="255" text-anchor="middle" fill="#5A5C63" font-size="11" font-weight="700">고정 코어 유닛</text>
+
+                <rect x="130" y="42" width="74" height="148" rx="6" fill="#EDF8F0" stroke="#009632" stroke-width="1.5" />
+                <text x="167" y="114" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Plant</text>
+                <text x="167" y="130" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Unit 1</text>
+
+                <rect x="210" y="42" width="74" height="148" rx="6" fill="#EDF8F0" stroke="#009632" stroke-width="1.5" />
+                <text x="247" y="114" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Plant</text>
+                <text x="247" y="130" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Unit 2</text>
+
+                <rect x="290" y="42" width="74" height="148" rx="6" fill="#EDF8F0" stroke="#009632" stroke-width="1.5" />
+                <text x="327" y="114" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Plant</text>
+                <text x="327" y="130" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">Unit 3</text>
+
+                <rect x="130" y="196" width="234" height="42" rx="6" fill="#E7E3DC" stroke="#BEB7AC" stroke-width="1.2" />
+                <text x="247" y="221" text-anchor="middle" fill="#37383C" font-size="11" font-weight="600">하부 벤치 또는 수납장 (모듈 연동)</text>
+                <text x="247" y="255" text-anchor="middle" fill="#171719" font-size="11" font-weight="700">기본 식물 Wall (9칸 / 8칸 / 3칸)</text>
+
+                <rect x="376" y="42" width="118" height="148" rx="6" fill="#FFFFFF" stroke="#009632" stroke-width="1.8" stroke-dasharray="6 4" />
+                <circle cx="435" cy="96" r="16" fill="#009632" />
+                <text x="435" y="102" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700">+</text>
+                <text x="435" y="132" text-anchor="middle" fill="#006E25" font-size="12" font-weight="700">확장 모듈</text>
+                <text x="435" y="149" text-anchor="middle" fill="#5A5C63" font-size="10.5">현장 벽면 폭 비례 증설</text>
+
+                <rect x="376" y="196" width="118" height="42" rx="6" fill="#F7F7F8" stroke="#009632" stroke-width="1.4" stroke-dasharray="5 3" />
+                <text x="435" y="221" text-anchor="middle" fill="#006E25" font-size="10.5" font-weight="600">벤치·수납장 연동 확장</text>
+                <text x="435" y="255" text-anchor="middle" fill="#006E25" font-size="11" font-weight="700">수평 확장 구간 (+1~N)</text>
+              </svg>
+            </div>
+
+            <div class="s4-notes">
+              <div class="s4-note">
+                <div class="t-label1" style="margin-bottom:2px;">단일 코어 다중 제어</div>
+                <div class="t-caption1" style="color:var(--fg-tertiary);">좌측 IoT·수조 코어 유지 상태에서 우측 식물 모듈만 수평 증설 가능</div>
+              </div>
+              <div class="s4-note">
+                <div class="t-label1" style="margin-bottom:2px;">공간 맞춤형 확장 대응</div>
+                <div class="t-caption1" style="color:var(--fg-tertiary);">4m 표준형 외 대형 로비·복도 벽면 폭에 맞춰 반복 배치 가능</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s4-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="t-heading2">② LED 조사 방식 2종 단면 비교</h3>
+              <span class="pill pill--white t-caption1">SIDE vs FRONT LED</span>
+            </div>
+
+            <div class="s4-svg-box">
+              <svg viewBox="0 0 510 270" width="100%" height="260" role="img" aria-label="측면 조사 LED와 전면 지향 LED 단면 비교">
+                <!-- Type 1: Side-lit (A, B, C) — Neutral -->
+                <rect x="8" y="8" width="238" height="254" rx="10" fill="#F7F7F8" stroke="#E1E2E4" stroke-width="1.2" />
+                <text x="22" y="30" fill="#171719" font-size="12" font-weight="700">Type 1. 측면 조사 LED (A·B·C안)</text>
+                <text x="22" y="46" fill="#70737C" font-size="10.2">루버·모듈 측면 매립 → 벤치 설치 가능</text>
+
+                <rect x="28" y="64" width="12" height="176" fill="#DBDCDF" />
+                <rect x="40" y="70" width="26" height="104" rx="4" fill="#2D6A3E" />
+                <text x="53" y="126" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" transform="rotate(-90 53 126)">식물 WALL</text>
+                <rect x="66" y="70" width="16" height="104" rx="2" fill="#BEB7AC" />
+                <rect x="63" y="76" width="4" height="92" fill="#FF9200" />
+                <path d="M63 92 L44 98 M63 114 L44 120 M63 136 L44 142 M63 156 L44 162" stroke="#FF9200" stroke-width="1.8" />
+                <text x="90" y="106" fill="#C26A00" font-size="10" font-weight="700">← 측면 간접 조사</text>
+                <text x="90" y="122" fill="#5A5C63" font-size="9.5">· 눈부심 최소화</text>
+                <text x="90" y="137" fill="#5A5C63" font-size="9.5">· 전면 돌출 없음</text>
+
+                <rect x="40" y="174" width="18" height="32" fill="#E7E3DC" stroke="#BEB7AC" />
+                <rect x="40" y="204" width="96" height="12" fill="#E7E3DC" stroke="#BEB7AC" />
+                <rect x="40" y="216" width="92" height="24" fill="#BEB7AC" />
+                <text x="148" y="214" fill="#171719" font-size="10" font-weight="700">벤치 착석 가능</text>
+                <text x="148" y="229" fill="#5A5C63" font-size="9.5">(라운지 겸용)</text>
+
+                <!-- Type 2: Front-lit (D) — IDENTICAL Neutral Styling -->
+                <rect x="262" y="8" width="240" height="254" rx="10" fill="#F7F7F8" stroke="#E1E2E4" stroke-width="1.2" />
+                <text x="276" y="30" fill="#171719" font-size="12" font-weight="700">Type 2. 전면 지향 LED (D안)</text>
+                <text x="276" y="46" fill="#70737C" font-size="10.2">전면 프레임에서 식물 향해 직접 조사</text>
+
+                <rect x="282" y="64" width="12" height="176" fill="#DBDCDF" />
+                <rect x="294" y="70" width="26" height="110" rx="4" fill="#2D6A3E" />
+                <text x="307" y="128" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" transform="rotate(-90 307 128)">식물 WALL</text>
+
+                <path d="M294 70 L372 70 L372 180" fill="none" stroke="#BEB7AC" stroke-width="7" stroke-linejoin="round" />
+                <rect x="364" y="78" width="5" height="96" fill="#FF9200" />
+                <g stroke="#FF9200" stroke-width="1.8">
+                  <line x1="362" y1="92" x2="326" y2="92" />
+                  <line x1="362" y1="114" x2="326" y2="114" />
+                  <line x1="362" y1="136" x2="326" y2="136" />
+                  <line x1="362" y1="158" x2="326" y2="158" />
+                </g>
+                <polygon points="331,88 323,92 331,96" fill="#FF9200" />
+                <polygon points="331,110 323,114 331,118" fill="#FF9200" />
+                <polygon points="331,132 323,136 331,140" fill="#FF9200" />
+                <polygon points="331,154 323,158 331,162" fill="#FF9200" />
+
+                <text x="384" y="106" fill="#C26A00" font-size="10" font-weight="700">전면 직접 조사</text>
+                <text x="384" y="122" fill="#5A5C63" font-size="9.5">· 생육 광량 확보</text>
+                <text x="384" y="137" fill="#5A5C63" font-size="9.5">· 균일한 조도</text>
+
+                <rect x="294" y="180" width="88" height="10" fill="#E7E3DC" stroke="#BEB7AC" />
+                <rect x="294" y="190" width="86" height="50" fill="#BEB7AC" />
+                <text x="337" y="219" text-anchor="middle" fill="#171719" font-size="9.8" font-weight="700">확장 수납장</text>
+                <text x="390" y="212" fill="#171719" font-size="10" font-weight="700">벤치 제외</text>
+                <text x="390" y="227" fill="#5A5C63" font-size="9.5">(프레임·수납장)</text>
+              </svg>
+            </div>
+
+            <div class="s4-notes">
+              <div class="s4-note">
+                <div class="t-label1" style="margin-bottom:2px;">측면 조사형 (A·B·C안)</div>
+                <div class="t-caption1" style="color:var(--fg-tertiary);">라운지 벤치 착석과 인테리어 조화 우선, 은은한 측면 간접조명 구성</div>
+              </div>
+              <div class="s4-note">
+                <div class="t-label1" style="margin-bottom:2px;">전면 지향형 (D안)</div>
+                <div class="t-caption1" style="color:var(--fg-tertiary);">식물 정면 광량 확보 우선 설계, 벤치 대신 풀폭 하부 수납장으로 전환</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 03 확장성 및 LED 구조</span>
+          <span class="t-caption1 page-badge">04 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5: 4-Option Overview (Equal Neutral, ZERO Cropping)
+           =================================================================== -->
+      <section class="slide slide--subtle" data-slide="5" data-title="04 4대 디자인 시안 한눈에 비교">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>04 / DESIGN OPTIONS OVERVIEW</div>
+            <h2 class="t-title1">4대 디자인 시안 한눈에 비교 (A · B · C · D안)</h2>
+            <p class="t-body2 slide-subtitle">좌측 스마트 코어를 공통 유지하면서 식물 Wall 분할 · LED 조사 방식 · 하부 구성을 4개 안으로 제안합니다.</p>
+          </div>
+        </header>
+
+        <div class="grid-4col">
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/opt_a2.jpg" alt="A안 세로 1줄 가로 9칸 정면" />
+              <span class="card-4-badge t-label2">A안</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <h3 class="t-headline1">세로 1줄 · 가로 9칸</h3>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">상단 루버와 통일된 슬림 9분할 수직 리듬</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">측면 조사 LED</span>
+                <span class="card-4-tag">벤치 O</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/opt_b2.jpg" alt="B안 세로 1줄 가로 8칸 정면" />
+              <span class="card-4-badge t-label2">B안</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <h3 class="t-headline1">세로 1줄 · 가로 8칸</h3>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">칸 폭을 넓혀 관엽 볼륨감을 높인 8분할</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">측면 조사 LED</span>
+                <span class="card-4-tag">벤치 O</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/opt_c2.jpg" alt="C안 가로 3칸 대형 모듈 정면" />
+              <span class="card-4-badge t-label2">C안</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <h3 class="t-headline1">가로 3칸 · 대형 모듈</h3>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">프레임을 최소화한 개방감과 모듈 확장성</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">측면 조사 LED</span>
+                <span class="card-4-tag">벤치 O</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/opt_d2.jpg" alt="D안 전면 LED 수납장형 정면" />
+              <span class="card-4-badge t-label2">D안</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <h3 class="t-headline1">전면 LED · 수납장형</h3>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">전면 돌출 LED 직접 조사 · 풀폭 수납장</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">전면 지향 LED</span>
+                <span class="card-4-tag">벤치 X · 수납장</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 04 복수 시안 개요 (이미지 클릭 시 확대)</span>
+          <span class="t-caption1 page-badge">05 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6: Option A Detail (Uncropped 3 Angles)
+           =================================================================== -->
+      <section class="slide" data-slide="6" data-title="05 A안 상세 — 가로 9칸 · 측면 조사 LED">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>05 / OPTION A DETAIL</div>
+            <h2 class="t-title1">A안 · 세로 1줄 가로 9칸 (슬림 루버 타입)</h2>
+            <p class="t-body2 slide-subtitle">좌측 상단 루버와 통일된 세로 분할 비례로 가장 정돈된 건축적 인상을 제공합니다.</p>
+          </div>
+          <span class="pill pill--neutral t-label2">측면 조사 LED · 벤치 O</span>
+        </header>
+
+        <div class="detail-mat">
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_a1.jpg" alt="A안 좌측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">좌측 사선 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_a2.jpg" alt="A안 정면 입면 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">정면 입면 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_a3.jpg" alt="A안 우측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">우측 사선 뷰</span>
+          </div>
+        </div>
+
+        <div class="detail-specs">
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">식물 Wall 구성</span>
+            <span class="t-label1">세로 1줄 × 가로 9칸</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">LED 조사 방식</span>
+            <span class="t-label1">측면 조사 LED (루버 측면 매립)</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">하부 가구 구성</span>
+            <span class="t-label1">테라조 일체형 휴게 벤치</span>
+          </div>
+          <div class="detail-spec-cell detail-spec-cell--accent">
+            <span class="t-caption1" style="color:var(--brand-strong); font-weight:700;">디자인 핵심 특징</span>
+            <span class="t-label1">9개 슬림 컬럼 단위 교체·확장 용이, 정돈된 오피스 로비 연출</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 시안 상세 [A안]</span>
+          <span class="t-caption1 page-badge">06 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 7: Option B Detail (Uncropped 3 Angles)
+           =================================================================== -->
+      <section class="slide" data-slide="7" data-title="06 B안 상세 — 가로 8칸 · 측면 조사 LED">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>06 / OPTION B DETAIL</div>
+            <h2 class="t-title1">B안 · 세로 1줄 가로 8칸 (볼륨 그리너리 타입)</h2>
+            <p class="t-body2 slide-subtitle">A안 대비 단위 칸 폭을 확대해 관엽 식재의 풍성한 볼륨감을 강조한 구성입니다.</p>
+          </div>
+          <span class="pill pill--neutral t-label2">측면 조사 LED · 벤치 O</span>
+        </header>
+
+        <div class="detail-mat">
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_b1.jpg" alt="B안 좌측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">좌측 사선 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_b2.jpg" alt="B안 정면 입면 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">정면 입면 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_b3.jpg" alt="B안 우측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">우측 사선 뷰</span>
+          </div>
+        </div>
+
+        <div class="detail-specs">
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">식물 Wall 구성</span>
+            <span class="t-label1">세로 1줄 × 가로 8칸</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">LED 조사 방식</span>
+            <span class="t-label1">측면 조사 LED (루버 측면 매립)</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">하부 가구 구성</span>
+            <span class="t-label1">테라조 일체형 휴게 벤치</span>
+          </div>
+          <div class="detail-spec-cell detail-spec-cell--accent">
+            <span class="t-caption1" style="color:var(--brand-strong); font-weight:700;">디자인 핵심 특징</span>
+            <span class="t-label1">루버 구조감과 생물 식재 볼륨의 균형 잡힌 바이오필릭 구성</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 시안 상세 [B안]</span>
+          <span class="t-caption1 page-badge">07 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 8: Option C Detail (Uncropped 3 Angles, 측면 조사 LED)
+           =================================================================== -->
+      <section class="slide" data-slide="8" data-title="07 C안 상세 — 가로 3칸 · 측면 조사 LED">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>07 / OPTION C DETAIL</div>
+            <h2 class="t-title1">C안 · 가로 3칸 (파노라마 대형 모듈 타입)</h2>
+            <p class="t-body2 slide-subtitle">내부 수직 프레임을 최소화한 3대형 모듈 구성에 모듈 측면 매립 LED를 적용했습니다.</p>
+          </div>
+          <span class="pill pill--neutral t-label2">측면 조사 LED · 벤치 O</span>
+        </header>
+
+        <div class="detail-mat">
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_c1.jpg" alt="C안 좌측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">좌측 사선 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_c2.jpg" alt="C안 정면 입면 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">정면 입면 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_c3.jpg" alt="C안 우측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">우측 사선 뷰</span>
+          </div>
+        </div>
+
+        <div class="detail-specs">
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">식물 Wall 구성</span>
+            <span class="t-label1">대형 모듈 가로 3칸</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">LED 조사 방식</span>
+            <span class="t-label1">측면 조사 LED (모듈 측면 매립)</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">하부 가구 구성</span>
+            <span class="t-label1">테라조 일체형 휴게 벤치</span>
+          </div>
+          <div class="detail-spec-cell detail-spec-cell--accent">
+            <span class="t-caption1" style="color:var(--brand-strong); font-weight:700;">디자인 핵심 특징</span>
+            <span class="t-label1">목공 분할 최소화로 개방감 극대화, +1 모듈 수평 증설에 직관적</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 시안 상세 [C안]</span>
+          <span class="t-caption1 page-badge">08 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 9: Option D Detail (IDENTICAL Light Template, Uncropped 3 Angles)
+           =================================================================== -->
+      <section class="slide" data-slide="9" data-title="08 D안 상세 — 전면 지향 LED & 수납장">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>08 / OPTION D DETAIL</div>
+            <h2 class="t-title1">D안 · 전면 지향형 LED &amp; 풀폭 수납장 타입 (벤치 제외)</h2>
+            <p class="t-body2 slide-subtitle">식물 전면에서 직접 조사하는 4열 돌출 LED 프레임을 적용하고 하부를 수납장으로 구성했습니다.</p>
+          </div>
+          <span class="pill pill--neutral t-label2">전면 지향 LED · 벤치 X</span>
+        </header>
+
+        <div class="detail-mat">
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_d1.jpg" alt="D안 좌측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">좌측 사선 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_d2.jpg" alt="D안 정면 입면 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">정면 입면 뷰</span>
+          </div>
+          <div class="detail-col">
+            <div class="detail-img-frame"><img class="zoomable" src="./assets/vertical-garden/opt_d3.jpg" alt="D안 우측 사선 뷰" /></div>
+            <span class="t-caption1" style="color:var(--fg-tertiary); font-weight:600;">우측 사선 뷰</span>
+          </div>
+        </div>
+
+        <div class="detail-specs">
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">식물 Wall 구성</span>
+            <span class="t-label1">연속 와이드 월 + 4열 프레임</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">LED 조사 방식</span>
+            <span class="t-label1">전면 지향 LED (전면 직접 조사)</span>
+          </div>
+          <div class="detail-spec-cell">
+            <span class="t-caption1" style="color:var(--fg-tertiary);">하부 가구 구성</span>
+            <span class="t-label1">벤치 제외 · 풀폭 하부 수납장</span>
+          </div>
+          <div class="detail-spec-cell detail-spec-cell--accent">
+            <span class="t-caption1" style="color:var(--brand-strong); font-weight:700;">디자인 핵심 특징</span>
+            <span class="t-label1">식물 전면 생육 광량 균일 확보, 하부 설비·비품 수납 확대</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 시안 상세 [D안]</span>
+          <span class="t-caption1 page-badge">09 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 10: Finish & Tone (CMF) 4 Options (Equal Neutral, Uncropped 3:4)
+           =================================================================== -->
+      <section class="slide slide--subtle" data-slide="10" data-title="09 마감 톤(CMF) 4종 선택지">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>09 / FINISH &amp; TONE OPTIONS (CMF)</div>
+            <h2 class="t-title1">공간 분위기에 맞춘 마감 톤(CMF) 4종 선택지</h2>
+            <p class="t-body2 slide-subtitle">선정된 구조 시안(A~D안)에 아래 4가지 필름·상판 마감 톤 중 원하는 옵션을 자유롭게 조합 적용할 수 있습니다.</p>
+          </div>
+          <span class="pill pill--white t-label2">전 시안 교차 적용 가능</span>
+        </header>
+
+        <div class="grid-4col">
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/tone_0.jpg" alt="Tone 01 웜그레이 테라조" />
+              <span class="card-4-badge t-label2">Tone 01</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <div class="card-4-title-row">
+                  <h3 class="t-headline1">웜그레이 · 테라조</h3>
+                  <span class="swatch-dots">
+                    <span class="swatch-dot" style="background:#BEB7AC;"></span>
+                    <span class="swatch-dot" style="background:#E7E3DC;"></span>
+                  </span>
+                </div>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">무광 웜그레이 본체 + 라이트 테라조 상판·벤치</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">기본 스톤 톤</span>
+                <span class="card-4-tag">부드러운 조화</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/tone_1.jpg" alt="Tone 02 라이트 그레이 화이트" />
+              <span class="card-4-badge t-label2">Tone 02</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <div class="card-4-title-row">
+                  <h3 class="t-headline1">라이트 그레이 · 화이트</h3>
+                  <span class="swatch-dots">
+                    <span class="swatch-dot" style="background:#D2D4D7;"></span>
+                    <span class="swatch-dot" style="background:#F3F4F5;"></span>
+                  </span>
+                </div>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">실버그레이 루버 + 매트 화이트 본체·상판</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">미니멀 화이트</span>
+                <span class="card-4-tag">화사한 개방감</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/tone_2.jpg" alt="Tone 03 차콜 다크 스톤" />
+              <span class="card-4-badge t-label2">Tone 03</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <div class="card-4-title-row">
+                  <h3 class="t-headline1">차콜 · 다크 스톤</h3>
+                  <span class="swatch-dots">
+                    <span class="swatch-dot" style="background:#46484B;"></span>
+                    <span class="swatch-dot" style="background:#636568;"></span>
+                  </span>
+                </div>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">딥 차콜 루버·본체 + 다크 스톤 상판·벤치</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">모던 하이엔드</span>
+                <span class="card-4-tag">선명한 식물 대비</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-4">
+            <div class="card-4-img-wrap">
+              <img class="zoomable" src="./assets/vertical-garden/tone_3.jpg" alt="Tone 04 월넛 우드 웜그레이" />
+              <span class="card-4-badge t-label2">Tone 04</span>
+            </div>
+            <div class="card-4-body">
+              <div>
+                <div class="card-4-title-row">
+                  <h3 class="t-headline1">월넛 우드 · 웜그레이</h3>
+                  <span class="swatch-dots">
+                    <span class="swatch-dot" style="background:#885836;"></span>
+                    <span class="swatch-dot" style="background:#A89F94;"></span>
+                  </span>
+                </div>
+                <p class="t-caption1" style="color:var(--fg-tertiary); margin-top:3px; word-break:keep-all;">월넛 우드 루버·벤치 + 무광 웜그레이 하부장</p>
+              </div>
+              <div class="card-4-tags t-caption1">
+                <span class="card-4-tag">내추럴 우드</span>
+                <span class="card-4-tag">따뜻한 라운지</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 09 마감 톤 선택지 (이미지 클릭 시 확대)</span>
+          <span class="t-caption1 page-badge">10 / 11</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 11: Neutral Comparison Matrix & Next Steps
+           =================================================================== -->
+      <section class="slide" data-slide="11" data-title="10 시안별 종합 비교 및 향후 협의 사항">
+        <header class="slide-header">
+          <div>
+            <div class="slide-eyebrow t-label2"><span class="eyebrow-dot"></span>10 / COMPARISON MATRIX &amp; NEXT STEPS</div>
+            <h2 class="t-title1">시안별 종합 비교 및 향후 확정·협의 사항</h2>
+            <p class="t-body2 slide-subtitle">4개 구조 시안과 4종 마감 톤을 조합해 최종안을 선정한 뒤, 기술·UI 상세 설계에 착수합니다.</p>
+          </div>
+        </header>
+
+        <div class="s11-table-wrap">
+          <table class="s11-table t-body2">
+            <colgroup>
+              <col style="width:15%;" />
+              <col style="width:21.25%;" />
+              <col style="width:21.25%;" />
+              <col style="width:21.25%;" />
+              <col style="width:21.25%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>구분 항목</th>
+                <th>A안 (가로 9칸)</th>
+                <th>B안 (가로 8칸)</th>
+                <th>C안 (가로 3칸)</th>
+                <th>D안 (전면 LED · 수납형)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>식물 Wall 분할</th>
+                <td>세로 1줄 × 9칸 (슬림 루버)</td>
+                <td>세로 1줄 × 8칸 (볼륨 루버)</td>
+                <td>대형 모듈 가로 3칸 (파노라마)</td>
+                <td>연속 와이드 월 + 4열 프레임</td>
+              </tr>
+              <tr>
+                <th>LED 조사 방식</th>
+                <td>측면 조사 LED (루버 측면)</td>
+                <td>측면 조사 LED (루버 측면)</td>
+                <td>측면 조사 LED (모듈 측면)</td>
+                <td>전면 지향 LED (전면 직접 조사)</td>
+              </tr>
+              <tr>
+                <th>하부 가구 구성</th>
+                <td>테라조 일체형 휴게 벤치</td>
+                <td>테라조 일체형 휴게 벤치</td>
+                <td>테라조 일체형 휴게 벤치</td>
+                <td>벤치 제외 · 풀폭 수납장 확장</td>
+              </tr>
+              <tr>
+                <th>주요 공간 강점</th>
+                <td>정돈된 건축적 수직 비례감</td>
+                <td>풍성한 관엽 볼륨 · 라운지 균형</td>
+                <td>시각적 개방감 · +1모듈 확장성</td>
+                <td>전면 광량 확보 · 수납 공간 확대</td>
+              </tr>
+              <tr>
+                <th>마감 톤 / 확장</th>
+                <td>Tone 01~04 선택 · 칸 단위 확장</td>
+                <td>Tone 01~04 선택 · 칸 단위 확장</td>
+                <td>Tone 01~04 선택 · 모듈 단위 확장</td>
+                <td>Tone 01~04 선택 · 프레임 연동 확장</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="s11-next">
+          <div class="s11-next-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="t-headline1">01. 최종 시안 및 마감 톤 선정</span>
+                <span class="pill pill--brand t-caption1">의사결정</span>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                구조 시안(A·B·C·D안) 중 1개 안과 마감 톤(Tone 01~04)을 확정하고, 현장 벽면 기준 식물 Wall 확장 폭을 결정합니다.
+              </p>
+            </div>
+            <div class="t-caption1" style="color:var(--fg-tertiary); padding-top:8px; border-top:1px solid var(--line-primary);">
+              확인 항목: 구조안 · 마감 톤 · 최종 폭(4m vs 확장)
+            </div>
+          </div>
+
+          <div class="s11-next-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="t-headline1">02. 순환·양액 기술 상세 협의</span>
+                <span class="pill pill--caution t-caption1">기술 미팅</span>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                좌측 하부장(100L 수조·펌프·3단 필터·IoT 보드)의 내부 배관, 무누수 순환 구조 및 유지보수 동선을 기술팀과 협의해 도면에 반영합니다.
+              </p>
+            </div>
+            <div class="t-caption1" style="color:var(--fg-tertiary); padding-top:8px; border-top:1px solid var(--line-primary);">
+              확인 항목: 하부장 내경 치수 · 점검 도어 위치
+            </div>
+          </div>
+
+          <div class="s11-next-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="t-headline1">03. IoT 디스플레이 UI 확정</span>
+                <span class="pill pill--caution t-caption1">UI 미확정</span>
+              </div>
+              <p class="t-body2" style="color:var(--fg-secondary); word-break:keep-all;">
+                매립형 상업용 사이니지 스펙 확정 후, 실시간 급수·양액 순환 상태와 환경 지표를 표출하는 전용 대시보드 UI 시안을 제작합니다.
+              </p>
+            </div>
+            <div class="t-caption1" style="color:var(--fg-tertiary); padding-top:8px; border-top:1px solid var(--line-primary);">
+              확인 항목: 사이니지 인치·해상도 · 표출 데이터 항목
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="t-caption1">[중간보고] 인테리어형 스마트 수직정원(3.5m) 디자인 제안서 · 10 종합 비교 및 향후 일정</span>
+          <span class="t-caption1 page-badge">11 / 11</span>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- Interactive Bottom Controls -->
+    <nav class="deck-controls" aria-label="슬라이드 탐색">
+      <button class="deck-btn" id="prevBtn" type="button">← 이전</button>
+      <div class="deck-dots" id="dots"></div>
+      <span class="deck-counter" id="counter">1 / 11</span>
+      <button class="deck-btn" id="nextBtn" type="button">다음 →</button>
+      <button class="deck-btn" id="overviewBtn" type="button" title="목차 전체 보기 (G)">목차</button>
+      <button class="deck-btn" id="fsBtn" type="button" title="전체화면 (F)">전체화면</button>
+    </nav>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
+    <div class="overview-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 class="t-heading2">슬라이드 전체 목차 (11장)</h3>
+        <button class="deck-btn" id="closeOverview" type="button">닫기 ✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Uncropped Image Zoom -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" style="flex-direction:column; cursor:zoom-out;">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+    <div id="lightboxCap" class="lightbox-cap"></div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsWrap = document.getElementById('dots');
+      const counter = document.getElementById('counter');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeOverview = document.getElementById('closeOverview');
+      const fsBtn = document.getElementById('fsBtn');
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('capture') === '1') document.body.classList.add('is-capture');
+
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialNum = parseInt(params.get('slide'), 10) || (hashMatch ? parseInt(hashMatch[1], 10) : 1);
+      let current = Math.max(0, Math.min(slides.length - 1, initialNum - 1));
+
+      const dots = slides.map((s, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'deck-dot';
+        btn.setAttribute('aria-label', `${idx + 1}번 슬라이드`);
+        btn.addEventListener('click', () => goTo(idx));
+        dotsWrap.appendChild(btn);
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'overview-item';
+        item.innerHTML = `<div style="font-size:11px; color:#1ED45A; font-weight:700; margin-bottom:4px;">SLIDE ${String(idx + 1).padStart(2, '0')}</div><div style="font-size:13px; font-weight:600;">${s.dataset.title || ''}</div>`;
+        item.addEventListener('click', () => { goTo(idx); overviewModal.classList.remove('is-open'); });
+        overviewGrid.appendChild(item);
+
+        return btn;
+      });
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+        Array.from(overviewGrid.children).forEach((el, i) => el.classList.toggle('is-current', i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        if (!document.body.classList.contains('is-capture')) {
+          history.replaceState(null, '', `#slide-${current + 1}`);
+        }
+      }
+
+      function fitStage() {
+        const isCapture = document.body.classList.contains('is-capture');
+        const padX = isCapture ? 0 : 28;
+        const padY = isCapture ? 0 : 72;
+        const scale = Math.min((window.innerWidth - padX) / 1280, (window.innerHeight - padY) / 720);
+        stage.style.transform = `scale(${Math.max(0.22, scale)})`;
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      overviewBtn.addEventListener('click', () => overviewModal.classList.add('is-open'));
+      closeOverview.addEventListener('click', () => overviewModal.classList.remove('is-open'));
+      overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) overviewModal.classList.remove('is-open'); });
+
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      // Lightbox zoom on any render image click
+      document.querySelectorAll('.zoomable').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCap.textContent = `${img.alt}  (클릭 또는 ESC로 닫기)`;
+          lightboxModal.classList.add('is-open');
+        });
+      });
+      lightboxModal.addEventListener('click', () => lightboxModal.classList.remove('is-open'));
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('is-open');
+          lightboxModal.classList.remove('is-open');
+          return;
+        }
+        if (overviewModal.classList.contains('is-open') || lightboxModal.classList.contains('is-open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home') goTo(0);
+        else if (e.key === 'End') goTo(slides.length - 1);
+        else if (e.key.toLowerCase() === 'g') overviewModal.classList.toggle('is-open');
+        else if (e.key.toLowerCase() === 'f') fsBtn.click();
+      });
+
+      // Touch swipe support for mobile/tablet third-party viewers
+      let touchStartX = null;
+      window.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      window.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 45) goTo(dx < 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      window.addEventListener('resize', fitStage);
+      goTo(current);
+      fitStage();
+    })();
+  </script>
+</body>
+</html>
